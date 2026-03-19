@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Cưới - Công Minh & Như Quỳnh</title>
+    <style>
+      :root {
+        --primary-color: #d4af37; /* Màu vàng đồng */
+        --bg-color: #fdfbf7;
+        --text-color: #333;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0 auto;
+        padding: 0;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        text-align: center;
+        max-width: 720px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+      /* Phần Ảnh Bìa */
+      .hero {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        overflow: hidden;
+        background-color: black;
+      }
+      .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        font-family: "Georgia", serif;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+      }
+      /* Phần Nội Dung chung */
+      .section {
+        padding: 60px 20px;
+        max-width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+      }
+      h2 {
+        color: var(--primary-color);
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+      .details p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+      /* Form RSVP */
+      .rsvp-form {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      .form-group {
+        margin-bottom: 15px;
+        text-align: left;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 1rem;
+      }
+      button {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background-color: #b5952f;
+      }
+      #success-message {
+        display: none;
+        color: #28a745;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        controls
+        poster="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070"
+      >
+        <source src="IMG_1494.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Bùi Công Minh<br />&<br />Bùi Thị Như Quỳnh</h1>
+        <p>HÔN NHÂN CHÍNH TRỊ</p>
+      </div>
+    </div>
+
+    <div class="section details">
+      <h2>Save The Date</h2>
+      <p>
+        Trân trọng kính mời quý khách đến dự buổi tiệc chung vui cùng gia đình
+        chúng tôi tại:
+      </p>
+      <p><strong>Tư Gia Nhà Trai</strong></p>
+      <p>Địa chỉ: Thôn 7B, Xã EaHiao, Đắk Lắk</p>
+      <p>Vào lúc: <strong>11:00 | 27/05/2026</strong></p>
+    </div>
+
+    <div class="section">
+      <h2>Xác Nhận Tham Dự</h2>
+      <p>Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi!</p>
+      <div class="rsvp-form">
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label for="name">Họ và tên của bạn:</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              placeholder="VD: Nguyễn Văn A"
+            />
+          </div>
+          <div class="form-group">
+            <label for="guests">Số người tham dự:</label>
+            <input
+              type="number"
+              id="guests"
+              name="guests"
+              min="1"
+              max="10"
+              required
+              placeholder="VD: 1"
+            />
+          </div>
+          <div class="form-group">
+            <label for="status">Khả năng tham dự:</label>
+            <select id="status" name="status">
+              <option value="Sẽ đến chung vui">Sẽ đến chung vui</option>
+              <option value="Rất tiếc không thể đến">
+                Rất tiếc không thể đến
+              </option>
+            </select>
+          </div>
+          <button type="submit" id="submit-btn">Gửi Xác Nhận</button>
+        </form>
+        <div id="success-message">
+          Cảm ơn bạn đã xác nhận tham dự! Thông tin đã được ghi nhận.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // THAY THẾ URL DƯỚI ĐÂY BẰNG URL WEB APP CỦA GOOGLE APPS SCRIPT
+      const scriptURL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+      const form = document.getElementById("rsvp-form");
+      const submitBtn = document.getElementById("submit-btn");
+      const successMessage = document.getElementById("success-message");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Đang gửi dữ liệu...";
+
+        fetch(scriptURL, { method: "POST", body: new FormData(form) })
+          .then((response) => {
+            successMessage.style.display = "block";
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Gửi Xác Nhận";
+          })
+          .catch((error) => {
+            console.error("Lỗi!", error.message);
+            alert("Có lỗi xảy ra, vui lòng thử lại sau.");
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Gửi Xác Nhận";
+          });
+      });
+    </script>
+  </body>
+</html>
